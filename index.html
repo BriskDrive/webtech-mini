@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Online Ordering</title>
+    <meta
+      name="description"
+      content="A mini project for restaurant online ordering with a dynamic menu and order workflow."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <header class="hero">
+      <nav class="topbar">
+        <div>
+          <p class="eyebrow">Mini Project</p>
+          <h1>Restaurant Online Ordering</h1>
+        </div>
+        <a href="#menu" class="ghost-btn">Browse Menu</a>
+      </nav>
+
+      <section class="hero-content">
+        <div class="hero-copy">
+          <p class="lead">
+            A dynamic food ordering interface with category filters, live cart
+            updates, order workflow tracking, and responsive design.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="primary-btn">Start Order</a>
+            <a href="#workflow" class="ghost-btn">Order Workflow</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <p class="panel-label">Included Modules</p>
+          <ul>
+            <li>Dynamic product cards</li>
+            <li>Category and dietary filtering</li>
+            <li>Cart with quantity controls</li>
+            <li>Checkout workflow simulation</li>
+          </ul>
+        </div>
+      </section>
+    </header>
+
+    <main class="layout">
+      <section class="menu-panel" id="menu">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Menu Explorer</p>
+            <h2>Choose your meal</h2>
+          </div>
+          <input id="search-input" type="search" placeholder="Search dishes..." />
+        </div>
+
+        <div class="filters">
+          <div id="category-filters" class="chip-row"></div>
+          <div id="tag-filters" class="chip-row secondary"></div>
+        </div>
+
+        <div id="menu-grid" class="menu-grid"></div>
+      </section>
+
+      <aside class="cart-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Live Cart</p>
+            <h2>Your order</h2>
+          </div>
+          <span id="cart-count" class="badge">0 items</span>
+        </div>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="summary-card">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">Rs 0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <strong id="delivery">Rs 40</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <strong id="total">Rs 40</strong>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="checkout-form">
+          <h3>Customer Details</h3>
+          <label>
+            Name
+            <input type="text" name="customerName" placeholder="Enter your name" required />
+          </label>
+          <label>
+            Phone
+            <input type="tel" name="phone" placeholder="10-digit mobile number" required />
+          </label>
+          <label>
+            Address
+            <textarea
+              name="address"
+              rows="3"
+              placeholder="Delivery address"
+              required
+            ></textarea>
+          </label>
+          <label>
+            Payment Method
+            <select name="paymentMethod" required>
+              <option value="">Select payment option</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-btn full-btn">Place Order</button>
+          <p id="checkout-status" class="status-text" aria-live="polite"></p>
+        </form>
+      </aside>
+    </main>
+
+    <section class="workflow-panel" id="workflow">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Order Workflow</p>
+          <h2>Track the order journey</h2>
+        </div>
+        <button id="advance-workflow" class="ghost-btn" type="button">Advance Status</button>
+      </div>
+
+      <div id="workflow-steps" class="workflow-steps"></div>
+    </section>
+
+    <section class="orders-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Recent Orders</p>
+          <h2>Saved locally in browser</h2>
+        </div>
+        <button id="clear-orders" class="ghost-btn" type="button">Clear Orders</button>
+      </div>
+
+      <div id="order-history" class="order-history"></div>
+    </section>
+  </body>
+</html>

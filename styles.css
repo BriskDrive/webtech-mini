@@ -1,0 +1,366 @@
+:root {
+  --bg: #fff8f0;
+  --surface: rgba(255, 251, 246, 0.86);
+  --surface-strong: #ffffff;
+  --ink: #23150f;
+  --muted: #685951;
+  --line: rgba(35, 21, 15, 0.1);
+  --accent: #d94824;
+  --accent-dark: #952f18;
+  --accent-soft: #ffe0d2;
+  --green: #1d7b52;
+  --shadow: 0 22px 60px rgba(78, 42, 15, 0.12);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Outfit", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(217, 72, 36, 0.15), transparent 24%),
+    radial-gradient(circle at top right, rgba(29, 123, 82, 0.12), transparent 20%),
+    linear-gradient(180deg, #fff8f0 0%, #f7edde 100%);
+}
+
+.ambient {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.ambient-left {
+  top: -80px;
+  left: -80px;
+  background: rgba(255, 171, 126, 0.45);
+}
+
+.ambient-right {
+  top: 120px;
+  right: -80px;
+  background: rgba(160, 223, 185, 0.42);
+}
+
+.hero,
+.menu-panel,
+.cart-panel,
+.workflow-panel,
+.orders-panel,
+.hero-panel {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.hero,
+.layout,
+.workflow-panel,
+.orders-panel {
+  width: min(1200px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.hero {
+  margin-top: 24px;
+  padding: 28px;
+}
+
+.topbar,
+.hero-content,
+.layout,
+.section-head,
+.summary-row {
+  display: flex;
+  gap: 20px;
+}
+
+.topbar,
+.section-head,
+.summary-row {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-content,
+.layout {
+  align-items: stretch;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: 0.96;
+  max-width: 12ch;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.lead,
+.hero-panel li,
+.status-text,
+.empty-state,
+.order-card p {
+  color: var(--muted);
+}
+
+.hero-copy {
+  flex: 1.08;
+}
+
+.hero-panel {
+  flex: 0.92;
+  padding: 24px;
+  background: linear-gradient(180deg, #fff9f4, #ffe9da);
+}
+
+.hero-actions,
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-btn,
+.ghost-btn,
+.chip {
+  border-radius: 999px;
+  padding: 12px 20px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.primary-btn {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+
+.ghost-btn,
+.chip {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+}
+
+.chip.active {
+  background: var(--accent-soft);
+  border-color: rgba(217, 72, 36, 0.3);
+  color: var(--accent-dark);
+}
+
+.layout {
+  margin-top: 28px;
+  gap: 24px;
+}
+
+.menu-panel,
+.cart-panel,
+.workflow-panel,
+.orders-panel {
+  padding: 26px;
+}
+
+.menu-panel {
+  flex: 1.12;
+}
+
+.cart-panel {
+  flex: 0.88;
+}
+
+.filters {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+#search-input,
+input,
+select,
+textarea {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  padding: 14px 16px;
+  font: inherit;
+  color: var(--ink);
+}
+
+.menu-grid,
+.workflow-steps,
+.order-history {
+  display: grid;
+  gap: 16px;
+}
+
+.menu-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.menu-card,
+.cart-card,
+.order-card {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+  padding: 18px;
+}
+
+.menu-card {
+  display: grid;
+  gap: 14px;
+}
+
+.menu-card-top,
+.cart-card-top,
+.item-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  margin-right: 8px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff2e7;
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 88px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: #fff0e6;
+  font-weight: 700;
+}
+
+.cart-items,
+.checkout-form {
+  display: grid;
+  gap: 14px;
+}
+
+.summary-card {
+  margin: 18px 0;
+  padding: 18px;
+  border-radius: 20px;
+  background: #fff8f1;
+  border: 1px solid var(--line);
+}
+
+.summary-row.total {
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.checkout-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.full-btn {
+  width: 100%;
+}
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.workflow-panel,
+.orders-panel {
+  margin-top: 28px;
+}
+
+.workflow-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 22px;
+}
+
+.workflow-step {
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.workflow-step.active {
+  background: linear-gradient(180deg, #fff5ee, #ffe3d4);
+  border-color: rgba(217, 72, 36, 0.3);
+}
+
+.workflow-step.complete {
+  background: linear-gradient(180deg, #eef9f2, #dbf3e4);
+  border-color: rgba(29, 123, 82, 0.28);
+}
+
+.status-text.success {
+  color: var(--green);
+}
+
+.status-text.error {
+  color: #a92d2d;
+}
+
+@media (max-width: 960px) {
+  .hero-content,
+  .layout,
+  .topbar,
+  .section-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-grid,
+  .workflow-steps {
+    grid-template-columns: 1fr;
+  }
+}
